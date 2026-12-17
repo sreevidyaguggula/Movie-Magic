@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="55%" stop-color="#311042"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <circle cx="200" cy="195" r="76" fill="#FB7185" fill-opacity="0.72"/>
+  <path d="M50 300 Q125 270 200 300 T350 300" fill="none" stroke="#FDE68A" stroke-width="2.5" opacity="0.7"/>
+  <path d="M50 328 Q125 298 200 328 T350 328" fill="none" stroke="#7DD3FC" stroke-width="2.5" opacity="0.6"/>
+  <text x="200" y="72" text-anchor="middle" fill="#FECDD3" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="5">HEARTFELT FAMILY DRAMA</text>
+  <text x="200" y="450" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="42" font-weight="900" letter-spacing="3">HI NANNA</text>
+  <text x="200" y="484" text-anchor="middle" fill="#FDA4AF" font-family="Segoe UI, sans-serif" font-size="14" letter-spacing="4">LOVE BEYOND MEMORIES</text>
+  <rect x="125" y="512" width="150" height="28" rx="14" fill="#BE123C" fill-opacity="0.4" stroke="#FB7185"/>
+  <text x="200" y="531" text-anchor="middle" fill="#FFF1F2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">DRAMA · TELUGU · 8.4 ★</text>
+</svg>

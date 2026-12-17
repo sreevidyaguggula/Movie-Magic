@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Manage Bookings — Admin — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% include "_admin_nav.html" %}
+
+  <form method="GET" action="{{ url_for('manage_bookings') }}" class="mm-surface p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-5">
+        <input type="text" name="booking_id" value="{{ booking_id_q }}" class="form-control" placeholder="Search exact Booking ID (e.g. MM-1A2B3C4D5E)" />
+      </div>
+      <div class="col-md-4">
+        <select name="status" class="form-select">
+          <option value="">All Statuses</option>
+          <option value="CONFIRMED" {% if status_filter == 'CONFIRMED' %}selected{% endif %}>CONFIRMED</option>
+          <option value="CANCELLED" {% if status_filter == 'CANCELLED' %}selected{% endif %}>CANCELLED</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-mm-primary flex-grow-1">Search</button>
+        <a href="{{ url_for('manage_bookings') }}" class="btn btn-outline-secondary">Reset</a>
+      </div>
+    </div>
+  </form>
+
+  <div class="mm-surface p-4">
+    <h5 class="fw-bold mb-3">Booking Records ({{ bookings|length }})</h5>
+    {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-mm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Movie &amp; Theatre</th>
+            <th>Show</th>
+            <th>Seats</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td class="fw-bold text-info">{{ b.booking_id }}</td>
+            <td>
+              <div class="fw-semibold">{{ b.customer_name or '-' }}</div>
+              <div class="small text-muted-mm">{{ b.customer_email or b.user_id }}</div>
+            </td>
+            <td>
+              <div class="fw-semibold">{{ b.movie_name }}</div>
+              <div class="small text-muted-mm">{{ b.theatre_name }}</div>
+            </td>
+            <td class="small">{{ b.show_date }}<br/>{{ b.show_time }}</td>
+            <td><span class="badge text-bg-dark border border-secondary">{{ b.selected_seats | join(', ') }}</span></td>
+            <td>
+              <div class="fw-bold">₹{{ b.total_amount }}</div>
+              {% if b.snack_items %}
+              <div class="small text-warning">
+                Tickets ₹{{ b.ticket_amount or b.total_amount }} + Snacks ₹{{ b.snack_amount }}
+              </div>
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge {% if b.booking_status == 'CONFIRMED' %}text-bg-success{% else %}text-bg-danger{% endif %}">
+                {{ b.booking_status }}
+              </span>
+            </td>
+            <td>
+              {% if b.booking_status == 'CONFIRMED' %}
+              <form method="POST" action="{{ url_for('admin_cancel_booking', booking_id=b.booking_id) }}" onsubmit="return confirm('Cancel this booking and release all seats?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel &amp; Release</button>
+              </form>
+              {% else %}
+              <span class="small text-muted-mm">Cancelled</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted-mm mb-0">No booking records match your search.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

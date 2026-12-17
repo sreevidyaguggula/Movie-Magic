@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#292524"/><stop offset="100%" stop-color="#0B1120"/></linearGradient></defs>
+  <rect width="320" height="220" rx="16" fill="url(#bg)"/>
+  <path d="M166 36 L184 36 L172 72" stroke="#FDE68A" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M120 82 Q160 44 200 82 Z" fill="#FEF3C7"/>
+  <polygon points="122,82 198,82 186,184 134,184" fill="#78350F"/>
+  <polygon points="128,108 192,108 189,138 131,138" fill="#D97706" opacity="0.5"/>
+  <text x="160" y="206" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">COLD COFFEE</text>
+</svg>

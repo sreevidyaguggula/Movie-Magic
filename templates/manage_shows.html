@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Manage Shows &amp; Seats — Admin — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% include "_admin_nav.html" %}
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-calendar-plus text-info me-2"></i>Create Movie Show</h5>
+        <form method="POST" action="{{ url_for('manage_shows') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="mb-2">
+            <label class="form-label small">Select Movie</label>
+            <select name="movie_id" class="form-select form-select-sm" required>
+              {% for m in movies %}
+              <option value="{{ m.movie_id }}">{{ m.movie_name }} ({{ m.language }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Select Theatre</label>
+            <select name="theatre_id" class="form-select form-select-sm" required>
+              {% for t in theatres %}
+              <option value="{{ t.theatre_id }}">{{ t.theatre_name }} — {{ t.city }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small">Show Date</label>
+              <input type="date" name="show_date" class="form-control form-control-sm" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Show Timing</label>
+              <input type="text" name="show_time" class="form-control form-control-sm" required placeholder="06:30 PM" />
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small">Ticket Price (₹)</label>
+              <input type="number" name="ticket_price" class="form-control form-control-sm" required min="50" max="5000" value="200" />
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Total Seats</label>
+              <input type="number" name="total_seats" class="form-control form-control-sm" required min="10" max="120" value="60" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-mm-primary btn-sm w-100">Schedule Show &amp; Generate Seats</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3">Scheduled Shows ({{ shows|length }})</h5>
+        <div class="d-grid gap-3">
+          {% for sh in shows %}
+          <div class="p-3 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="fw-bold mb-1">{{ sh.movie_name }} <span class="text-muted-mm fw-normal">at {{ sh.theatre_name }}</span></h6>
+                <div class="small text-muted-mm">
+                  {{ sh.show_date }} · {{ sh.show_time }} · ₹{{ sh.ticket_price }} ·
+                  <span class="text-success">{{ sh.available_count }} avail</span> /
+                  <span class="text-danger">{{ sh.booked_count }} booked</span> /
+                  <span class="text-secondary">{{ sh.blocked_count }} blocked</span>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="{{ url_for('seats', show_id=sh.show_id) }}" class="btn btn-sm btn-mm-outline">View Layout</a>
+                <form method="POST" action="{{ url_for('delete_show', show_id=sh.show_id) }}" onsubmit="return confirm('Delete this show?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Quick Seat Availability Control -->
+            <form method="POST" action="{{ url_for('admin_toggle_seat', show_id=sh.show_id) }}" class="row g-2 align-items-center mt-2 pt-2 border-top border-secondary border-opacity-25">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <div class="col-auto small text-muted-mm">Seat Control:</div>
+              <div class="col-auto">
+                <input type="text" name="seat_id" class="form-control form-control-sm" placeholder="e.g. A1" style="width: 90px;" required />
+              </div>
+              <div class="col-auto">
+                <select name="action" class="form-select form-select-sm">
+                  <option value="BLOCKED">Block Seat</option>
+                  <option value="AVAILABLE">Make Available</option>
+                </select>
+              </div>
+              <div class="col-auto">
+                <button type="submit" class="btn btn-sm btn-outline-warning">Update Seat</button>
+              </div>
+            </form>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

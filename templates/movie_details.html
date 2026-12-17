@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.movie_name }} — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mm-surface p-4 p-lg-5 mb-5">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 col-lg-3">
+        <div class="movie-poster-wrap rounded-4 overflow-hidden border border-secondary border-opacity-25">
+          <img src="{{ movie.poster_url }}" alt="{{ movie.movie_name }}" />
+        </div>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge rounded-pill text-bg-warning text-dark fw-bold"><i class="bi bi-star-fill me-1"></i>{{ movie.rating }} / 10</span>
+          <span class="badge rounded-pill text-bg-dark border border-secondary">{{ movie.genre }}</span>
+          <span class="badge rounded-pill text-bg-dark border border-secondary">{{ movie.language }}</span>
+          <span class="badge rounded-pill text-bg-dark border border-secondary"><i class="bi bi-clock me-1"></i>{{ movie.duration }}</span>
+          <span class="badge rounded-pill text-bg-dark border border-secondary"><i class="bi bi-calendar3 me-1"></i>Release: {{ movie.release_date }}</span>
+          <span class="badge rounded-pill text-bg-info text-dark fw-bold"><i class="bi bi-ticket-perforated me-1"></i>Tickets from ₹{{ movie.ticket_price or 200 }}</span>
+        </div>
+        <h1 class="display-5 fw-bold mb-3">{{ movie.movie_name }}</h1>
+        <p class="lead text-muted-mm mb-4">{{ movie.description }}</p>
+        <a href="{{ url_for('theatres', movie_id=movie.movie_id) }}" class="btn btn-mm-outline">
+          <i class="bi bi-building me-1"></i>Compare All Theatres
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date Filter -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <h3 class="fw-bold mb-0">Available Theatres &amp; Show Timings</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('movie_details', movie_id=movie.movie_id) }}" class="btn btn-sm {% if not selected_date %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+        All Dates
+      </a>
+      {% for d in available_dates %}
+      <a href="{{ url_for('movie_details', movie_id=movie.movie_id, date=d) }}" class="btn btn-sm {% if selected_date == d %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+        {{ d }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="d-grid gap-3">
+    {% for entry in grouped_theatres %}
+    <div class="mm-surface p-4">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-4">
+          <h5 class="fw-bold mb-1"><i class="bi bi-camera-reels text-danger me-2"></i>{{ entry.theatre.theatre_name }}</h5>
+          <p class="text-muted-mm small mb-0">
+            <i class="bi bi-geo-alt me-1"></i>{{ entry.theatre.address }}, {{ entry.theatre.city }}
+          </p>
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex flex-wrap gap-2">
+            {% for sh in entry.shows %}
+            <a href="{{ url_for('seats', show_id=sh.show_id) }}" class="btn btn-mm-outline text-start px-3 py-2">
+              <div class="fw-bold text-white">{{ sh.show_time }}</div>
+              <div class="small text-muted-mm">{{ sh.show_date }} · ₹{{ sh.ticket_price }} · <span class="text-success">{{ sh.available_seats }} seats</span></div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="mm-surface p-5 text-center text-muted-mm">
+      No shows are currently scheduled for this movie.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

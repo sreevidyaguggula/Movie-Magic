@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#0B1120"/></linearGradient></defs>
+  <rect width="320" height="220" rx="16" fill="url(#bg)"/>
+  <circle cx="135" cy="75" r="18" fill="#FEF08A"/><circle cx="160" cy="68" r="21" fill="#FDE047"/><circle cx="185" cy="76" r="17" fill="#FEF08A"/><circle cx="148" cy="86" r="16" fill="#FACC15"/><circle cx="174" cy="86" r="16" fill="#FEF08A"/>
+  <polygon points="116,90 204,90 190,185 130,185" fill="#EF4444"/>
+  <polygon points="133,90 148,90 144,185 136,185" fill="#FFFFFF" opacity="0.9"/>
+  <polygon points="165,90 180,90 173,185 164,185" fill="#FFFFFF" opacity="0.9"/>
+  <text x="160" y="206" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">REGULAR POPCORN</text>
+</svg>

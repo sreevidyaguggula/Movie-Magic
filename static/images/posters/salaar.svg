@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <line x1="70" y1="140" x2="330" y2="300" stroke="#EF4444" stroke-width="5" opacity="0.7"/>
+  <line x1="330" y1="140" x2="70" y2="300" stroke="#A1A1AA" stroke-width="4" opacity="0.5"/>
+  <rect x="135" y="165" width="130" height="110" rx="8" fill="none" stroke="#FCA5A5" stroke-width="2" opacity="0.65"/>
+  <text x="200" y="72" text-anchor="middle" fill="#FCA5A5" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="5">CEASEFIRE PART 1</text>
+  <text x="200" y="452" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="44" font-weight="900" letter-spacing="5">SALAAR</text>
+  <text x="200" y="486" text-anchor="middle" fill="#F87171" font-family="Segoe UI, sans-serif" font-size="14" letter-spacing="4">KHANSAAR REIGNS</text>
+  <rect x="125" y="512" width="150" height="28" rx="14" fill="#7F1D1D" fill-opacity="0.5" stroke="#EF4444"/>
+  <text x="200" y="531" text-anchor="middle" fill="#FEF2F2" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">ACTION · TELUGU · 8.5 ★</text>
+</svg>

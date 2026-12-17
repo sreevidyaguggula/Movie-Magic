@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Movie Magic — Your Movie. Your Seats. Your Experience.{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="hero-badge mb-3">
+          <i class="bi bi-stars text-warning"></i> Smart Cloud Cinema Ticketing on AWS
+        </span>
+        <h1 class="hero-title mb-3">
+          YOUR MOVIE. <span class="hero-gradient-text">YOUR SEATS.</span> YOUR EXPERIENCE.
+        </h1>
+        <p class="lead text-muted-mm mb-4">
+          Book your favourite movies anytime, anywhere. Real-time seat locking with Amazon DynamoDB and instant booking confirmations via Amazon SNS.
+        </p>
+
+        <form action="{{ url_for('movies') }}" method="GET" class="mm-surface p-3 mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-secondary text-muted-mm"><i class="bi bi-search"></i></span>
+                <input type="text" name="q" class="form-control" placeholder="Search movie title..." />
+              </div>
+            </div>
+            <div class="col-md-2">
+              <select name="genre" class="form-select">
+                <option value="">Genre</option>
+                {% for g in genres %}
+                <option value="{{ g }}">{{ g }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select name="location" class="form-select">
+                <option value="">City</option>
+                {% for c in cities %}
+                <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-mm-primary">
+                <i class="bi bi-ticket-perforated me-1"></i>Find Shows
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('movies') }}" class="btn btn-mm-primary px-4 py-2">
+            Browse All Movies <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{{ url_for('theatres') }}" class="btn btn-mm-outline px-4 py-2">
+            Explore Theatres
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="row g-3">
+          {% for movie in featured_movies %}
+          <div class="col-4">
+            <a href="{{ url_for('movie_details', movie_id=movie.movie_id) }}" class="text-decoration-none">
+              <div class="movie-card">
+                <div class="movie-poster-wrap">
+                  <img src="{{ movie.poster_url }}" alt="{{ movie.movie_name }}" />
+                  <span class="rating-pill"><i class="bi bi-star-fill text-warning me-1"></i>{{ movie.rating }}</span>
+                </div>
+                <div class="p-2">
+                  <div class="fw-semibold small text-white text-truncate">{{ movie.movie_name }}</div>
+                  <div class="text-muted-mm" style="font-size: 0.72rem;">{{ movie.genre }} · {{ movie.language }}</div>
+                </div>
+              </div>
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Movies -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <span class="text-uppercase small fw-bold" style="color: var(--mm-purple);">Now Showing</span>
+        <h2 class="fw-bold mb-0">Popular Movies</h2>
+      </div>
+      <a href="{{ url_for('movies') }}" class="btn btn-sm btn-mm-outline">View All</a>
+    </div>
+
+    <div class="row g-4">
+      {% for movie in popular_movies %}
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="movie-card">
+          <div class="movie-poster-wrap">
+            <img src="{{ movie.poster_url }}" alt="{{ movie.movie_name }}" />
+            <span class="rating-pill"><i class="bi bi-star-fill text-warning me-1"></i>{{ movie.rating }}</span>
+          </div>
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <h6 class="fw-bold mb-1 text-white">{{ movie.movie_name }}</h6>
+            <p class="text-muted-mm small mb-1">{{ movie.genre }} · {{ movie.language }} · {{ movie.duration }}</p>
+            <div class="small text-info fw-semibold mb-3">Tickets from ₹{{ movie.display_price }}</div>
+            <div class="d-flex gap-2 mt-auto">
+              <a href="{{ url_for('movie_details', movie_id=movie.movie_id) }}" class="btn btn-sm btn-mm-outline flex-grow-1">
+                View Details
+              </a>
+              <a href="{{ url_for('seats', show_id=movie.first_show_id) if movie.first_show_id else url_for('movie_details', movie_id=movie.movie_id) }}" class="btn btn-sm btn-mm-primary flex-grow-1">
+                Book Tickets
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12">
+        <div class="mm-surface p-4 text-center text-muted-mm">
+          No movies available yet. Administrators can add movies from the Admin Panel.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Movie Categories -->
+<section class="py-4">
+  <div class="container">
+    <h3 class="fw-bold mb-3">Browse by Category</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {% for g in genres %}
+      <a href="{{ url_for('movies', genre=g) }}" class="btn btn-mm-outline rounded-pill px-4">
+        <i class="bi bi-film me-2"></i>{{ g }}
+      </a>
+      {% endfor %}
+      {% for lang in languages %}
+      <a href="{{ url_for('movies', language=lang) }}" class="btn btn-outline-light rounded-pill px-4 opacity-75">
+        <i class="bi bi-translate me-2"></i>{{ lang }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="text-uppercase small fw-bold text-danger">Simple 4-Step Flow</span>
+      <h2 class="fw-bold">How Movie Magic Works</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="mm-surface p-4 h-100">
+          <div class="fs-2 text-info mb-2"><i class="bi bi-search-heart"></i></div>
+          <h5 class="fw-bold">1. Pick a Movie</h5>
+          <p class="text-muted-mm small mb-0">Filter blockbusters by title, genre, language, or your city.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="mm-surface p-4 h-100">
+          <div class="fs-2 text-warning mb-2"><i class="bi bi-clock-history"></i></div>
+          <h5 class="fw-bold">2. Choose Theatre &amp; Time</h5>
+          <p class="text-muted-mm small mb-0">Compare showtimes, ticket prices, and live seat counts.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="mm-surface p-4 h-100">
+          <div class="fs-2" style="color: var(--mm-purple);"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+          <h5 class="fw-bold">3. Lock Your Seats</h5>
+          <p class="text-muted-mm small mb-0">Select seats across rows A–F protected by atomic DynamoDB transactions.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="mm-surface p-4 h-100">
+          <div class="fs-2 text-success mb-2"><i class="bi bi-envelope-check"></i></div>
+          <h5 class="fw-bold">4. Instant Confirmation</h5>
+          <p class="text-muted-mm small mb-0">Complete simulated payment and receive instant SNS ticket alerts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Movie Magic -->
+<section class="py-4 mb-4">
+  <div class="container">
+    <div class="mm-surface p-4 p-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-3">Why Choose Movie Magic?</h2>
+          <p class="text-muted-mm mb-0">
+            Engineered on AWS cloud infrastructure for high availability, zero double-booking, and fast seat lookups across every screen.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                <i class="bi bi-database-lock text-info fs-4"></i>
+                <h6 class="fw-bold mt-2 mb-1">Atomic Seat Locking</h6>
+                <p class="text-muted-mm small mb-0">DynamoDB transactions prevent duplicate seat reservations.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                <i class="bi bi-bell-fill text-danger fs-4"></i>
+                <h6 class="fw-bold mt-2 mb-1">Amazon SNS Alerts</h6>
+                <p class="text-muted-mm small mb-0">Automated email notifications on confirmed bookings.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                <i class="bi bi-shield-check text-success fs-4"></i>
+                <h6 class="fw-bold mt-2 mb-1">IAM Least Privilege</h6>
+                <p class="text-muted-mm small mb-0">Zero hardcoded AWS keys using EC2 IAM roles.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                <i class="bi bi-lightning-charge text-warning fs-4"></i>
+                <h6 class="fw-bold mt-2 mb-1">Fast &amp; Responsive</h6>
+                <p class="text-muted-mm small mb-0">Seamless booking across desktop, tablet, and mobile.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

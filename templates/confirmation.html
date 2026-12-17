@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed — {{ booking.booking_id }} — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="mm-surface p-4 p-md-5 shadow-lg">
+        <div class="text-center mb-4">
+          <div class="display-4 text-success mb-2"><i class="bi bi-patch-check-fill"></i></div>
+          <h2 class="fw-bold">Ticket Booking Confirmed!</h2>
+          <p class="text-muted-mm mb-0">Present this booking reference at the theatre entrance.</p>
+        </div>
+
+        <div class="p-4 rounded-4 bg-black bg-opacity-40 border border-secondary border-opacity-50 mb-4">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Booking ID</div>
+              <div class="fw-bold text-info fs-5">{{ booking.booking_id }}</div>
+            </div>
+            <div class="col-sm-6 text-sm-end">
+              <div class="small text-muted-mm">Booking Status</div>
+              <span class="badge {% if booking.booking_status == 'CONFIRMED' %}text-bg-success{% else %}text-bg-danger{% endif %} fs-6">
+                {{ booking.booking_status }}
+              </span>
+            </div>
+            <div class="col-12"><hr class="border-secondary opacity-25 my-1" /></div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Customer Name</div>
+              <div class="fw-semibold">{{ booking.customer_name }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Movie Name</div>
+              <div class="fw-semibold">{{ booking.movie_name }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Theatre Name</div>
+              <div class="fw-semibold">{{ booking.theatre_name }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Show Date &amp; Time</div>
+              <div class="fw-semibold">{{ booking.show_date }} at {{ booking.show_time }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Selected Seats</div>
+              <div class="fw-bold text-white">{{ booking.selected_seats | join(', ') }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Number of Tickets</div>
+              <div class="fw-semibold">{{ booking.number_of_tickets }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Movie Ticket Charges</div>
+              <div class="fw-semibold">₹{{ booking.ticket_amount or booking.total_amount }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Snack Charges</div>
+              <div class="fw-semibold text-warning">₹{{ booking.snack_amount or 0 }}</div>
+            </div>
+            {% if booking.snack_items %}
+            <div class="col-12">
+              <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                <div class="small text-muted-mm mb-2"><i class="bi bi-cup-straw text-warning me-1"></i>Snacks &amp; Beverages Ordered</div>
+                {% for snk in booking.snack_items %}
+                <div class="d-flex justify-content-between small">
+                  <span>{{ snk.snack_name }} × {{ snk.quantity }} (₹{{ snk.unit_price }} each)</span>
+                  <span class="fw-semibold">₹{{ snk.subtotal }}</span>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Final Total Amount (Simulated)</div>
+              <div class="fw-bold fs-4 text-success">₹{{ booking.total_amount }}</div>
+            </div>
+            <div class="col-sm-6">
+              <div class="small text-muted-mm">Payment Reference</div>
+              <div class="small font-monospace text-muted-mm">{{ booking.payment_reference or 'SIMULATED' }}</div>
+            </div>
+          </div>
+        </div>
+
+        {% if email_sent %}
+        <div class="alert alert-success small">
+          <i class="bi bi-envelope-check-fill me-1"></i>
+          Confirmation notification published via Amazon SNS (<code>MovieMagicNotifications</code>).
+        </div>
+        {% else %}
+        <div class="alert alert-dark border border-secondary small text-muted-mm">
+          <i class="bi bi-bell me-1"></i>
+          Amazon SNS topic notification is ready once <code>SNS_TOPIC_ARN</code> and confirmed email subscriptions are configured.
+        </div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+          <a href="{{ url_for('my_bookings') }}" class="btn btn-mm-primary px-4">View My Bookings</a>
+          <a href="{{ url_for('movies') }}" class="btn btn-mm-outline px-4">Book Another Movie</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

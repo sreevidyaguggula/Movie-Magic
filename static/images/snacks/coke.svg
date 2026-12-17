@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3F0A14"/><stop offset="100%" stop-color="#0B1120"/></linearGradient></defs>
+  <rect width="320" height="220" rx="16" fill="url(#bg)"/>
+  <path d="M168 35 L186 35 L172 78" stroke="#F8FAFC" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="122" y="72" width="76" height="14" rx="5" fill="#E2E8F0"/>
+  <polygon points="126,86 194,86 184,184 136,184" fill="#DC2626"/>
+  <path d="M132 132 Q160 116 188 132" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+  <text x="160" y="206" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">CHILLED COKE</text>
+</svg>

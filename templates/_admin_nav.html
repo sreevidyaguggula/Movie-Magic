@@ -1,0 +1,38 @@
+{% set admin_titles = {
+  'admin_dashboard': 'Admin Dashboard',
+  'manage_movies': 'Manage Movies',
+  'manage_theatres': 'Manage Theatres',
+  'manage_shows': 'Manage Shows & Seats',
+  'manage_bookings': 'Manage Bookings',
+  'manage_users': 'Manage Registered Users',
+  'manage_snacks': 'Manage Snacks'
+} %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="badge bg-warning text-dark fw-bold mb-1">ADMINISTRATOR CONSOLE</span>
+    <h1 class="fw-bold mb-0">{{ admin_titles.get(request.endpoint, 'Admin Panel') }}</h1>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm {% if request.endpoint == 'admin_dashboard' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-speedometer2 me-1"></i>Dashboard
+    </a>
+    <a href="{{ url_for('manage_movies') }}" class="btn btn-sm {% if request.endpoint == 'manage_movies' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-film me-1"></i>Movies
+    </a>
+    <a href="{{ url_for('manage_theatres') }}" class="btn btn-sm {% if request.endpoint == 'manage_theatres' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-building me-1"></i>Theatres
+    </a>
+    <a href="{{ url_for('manage_shows') }}" class="btn btn-sm {% if request.endpoint == 'manage_shows' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-calendar-week me-1"></i>Shows &amp; Seats
+    </a>
+    <a href="{{ url_for('manage_bookings') }}" class="btn btn-sm {% if request.endpoint == 'manage_bookings' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-ticket-detailed me-1"></i>Bookings
+    </a>
+    <a href="{{ url_for('manage_users') }}" class="btn btn-sm {% if request.endpoint == 'manage_users' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-people me-1"></i>Users
+    </a>
+    <a href="{{ url_for('manage_snacks') }}" class="btn btn-sm {% if request.endpoint == 'manage_snacks' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">
+      <i class="bi bi-cup-straw me-1"></i>Snacks
+    </a>
+  </div>
+</div>

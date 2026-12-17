@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Snacks &amp; Beverages — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mm-surface p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-8">
+        <span class="hero-badge mb-2"><i class="bi bi-cup-straw text-warning"></i> Cinema Concession Bar</span>
+        <h1 class="fw-bold mb-2">Snacks &amp; Beverages</h1>
+        <p class="text-muted-mm mb-0">
+          Order fresh gourmet popcorn, chilled drinks, and value combos. Check out directly or pair your snack cart with your movie tickets!
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a href="{{ url_for('snacks') }}" class="btn btn-sm {% if not selected_category %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">All</a>
+          <a href="{{ url_for('snacks', category='Popcorn') }}" class="btn btn-sm {% if selected_category == 'Popcorn' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">Popcorn</a>
+          <a href="{{ url_for('snacks', category='Beverages') }}" class="btn btn-sm {% if selected_category == 'Beverages' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">Beverages</a>
+          <a href="{{ url_for('snacks', category='Combos') }}" class="btn btn-sm {% if selected_category == 'Combos' %}btn-mm-primary{% else %}btn-mm-outline{% endif %}">Combos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="hidden" id="snackCartInitialTotal" value="{{ cart.total_amount }}" />
+
+  <div class="row g-4">
+    <!-- Snack Menu Grid -->
+    <div class="col-lg-8">
+      {% set sections = [('Popcorn', 'bi-stars text-warning'), ('Beverages', 'bi-cup-straw text-info'), ('Combos', 'bi-box2-heart text-danger')] %}
+      {% for cat_name, cat_icon in sections %}
+        {% set cat_items = grouped_snacks.get(cat_name, []) %}
+        {% if cat_items %}
+        <div class="mb-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi {{ cat_icon }} fs-4"></i>
+            <h3 class="fw-bold mb-0">{{ cat_name }}</h3>
+          </div>
+          <div class="row g-3">
+            {% for item in cat_items %}
+            <div class="col-sm-6 col-md-4">
+              <div class="snack-card">
+                <div class="snack-img-wrap">
+                  <img src="{{ item.image_url }}" alt="{{ item.snack_name }}" />
+                  <span class="snack-price-badge">₹{{ item.price }}</span>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <h6 class="fw-bold text-white mb-0">{{ item.snack_name }}</h6>
+                    <span class="badge bg-purple text-bg-primary {% if not cart['items'] or item.snack_id not in (cart['items'] | map(attribute='snack_id') | list) %}d-none{% endif %}"
+                          data-snack-qty-badge="{{ item.snack_id }}">
+                      {% for ci in cart['items'] %}{% if ci.snack_id == item.snack_id %}{{ ci.quantity }} in cart{% endif %}{% endfor %}
+                    </span>
+                  </div>
+                  <p class="text-muted-mm small flex-grow-1 mb-3">{{ item.description }}</p>
+                  {% if item.available %}
+                    <button type="button" class="btn btn-sm btn-mm-primary w-100" data-snack-add="{{ item.snack_id }}">
+                      <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                    </button>
+                  {% else %}
+                    <button type="button" class="btn btn-sm btn-outline-secondary w-100" disabled>
+                      Out of Stock
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Interactive Snack Cart -->
+    <div class="col-lg-4">
+      <div class="mm-surface p-4 sticky-top" style="top: 84px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="fw-bold mb-0"><i class="bi bi-bag-heart text-warning me-2"></i>Your Snack Cart</h4>
+          <button type="button" id="clearSnackCartBtn" class="btn btn-sm btn-outline-secondary {% if not cart['items'] %}d-none{% endif %}">
+            Clear
+          </button>
+        </div>
+
+        <div id="snackCartEmpty" class="text-center py-4 text-muted-mm {% if cart['items'] %}d-none{% endif %}">
+          <i class="bi bi-cart3 fs-1 d-block mb-2"></i>
+          Your snack cart is empty. Add popcorn, drinks, or combos to begin!
+        </div>
+
+        <div id="snackCartItemsContainer" class="mb-3">
+          {% for item in cart['items'] %}
+          <div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom border-secondary border-opacity-25">
+            <div class="flex-grow-1">
+              <div class="fw-semibold small text-white">{{ item.snack_name }}</div>
+              <div class="text-muted-mm" style="font-size: 0.78rem;">₹{{ item.unit_price }} × {{ item.quantity }} = <strong class="text-info">₹{{ item.subtotal }}</strong></div>
+            </div>
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary" data-snack-id="{{ item.snack_id }}" data-snack-delta="-1" aria-label="Decrease quantity">-</button>
+              <span class="btn btn-dark disabled text-white px-2">{{ item.quantity }}</span>
+              <button type="button" class="btn btn-outline-secondary" data-snack-id="{{ item.snack_id }}" data-snack-delta="1" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-snack-remove="{{ item.snack_id }}" title="Remove item">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center py-3 border-top border-secondary border-opacity-50">
+          <span class="fw-semibold">Final Snack Bill</span>
+          <span id="snackCartBillTotal" class="fs-4 fw-bold text-info">₹{{ cart.total_amount }}</span>
+        </div>
+
+        <div class="d-grid gap-2 mt-2">
+          <button type="button"
+                  id="openSnackCheckoutBtn"
+                  class="btn btn-mm-primary py-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#snackCheckoutModal"
+                  {% if not cart['items'] %}disabled{% endif %}>
+            <i class="bi bi-check2-circle me-1"></i>Checkout Snacks
+          </button>
+          <a href="{{ url_for('movies') }}" class="btn btn-mm-outline py-2">
+            <i class="bi bi-film me-1"></i>Book Tickets with These Snacks
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Standalone Snack Checkout Modal -->
+<div class="modal fade" id="snackCheckoutModal" tabindex="-1" aria-labelledby="snackCheckoutLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark border border-secondary">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold" id="snackCheckoutLabel">
+          <i class="bi bi-cup-straw text-warning me-2"></i>Snack Counter Checkout
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{{ url_for('snacks_checkout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="modal-body">
+          <div class="alert alert-info small">
+            <i class="bi bi-info-circle me-1"></i>
+            <strong>Simulated Checkout:</strong> Saved directly to Amazon DynamoDB without real payment charges.
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center p-3 rounded bg-black bg-opacity-50 border border-secondary border-opacity-50 mb-3">
+            <span class="fw-semibold">Snack Bill Total</span>
+            <span id="modalSnackOrderTotal" class="fs-4 fw-bold text-info">₹{{ cart.total_amount }}</span>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="snack_customer_name" class="form-label small fw-semibold">Full Name</label>
+              <input type="text"
+                     class="form-control form-control-sm"
+                     id="snack_customer_name"
+                     name="customer_name"
+                     required
+                     minlength="2"
+                     maxlength="80"
+                     value="{{ current_user.name if current_user else '' }}"
+                     placeholder="Your full name" />
+            </div>
+            <div class="col-md-6">
+              <label for="snack_customer_email" class="form-label small fw-semibold">Email</label>
+              <input type="email"
+                     class="form-control form-control-sm"
+                     id="snack_customer_email"
+                     name="customer_email"
+                     required
+                     value="{{ current_user.email if current_user else '' }}"
+                     placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="theatre_name" class="form-label small fw-semibold">Pickup Theatre Counter</label>
+            <select name="theatre_name" id="theatre_name" class="form-select form-select-sm">
+              {% for th in theatres %}
+              <option value="{{ th.theatre_name }}">{{ th.theatre_name }} ({{ th.city }})</option>
+              {% endfor %}
+              <option value="Main Concession Counter">Main Concession Counter</option>
+            </select>
+          </div>
+
+          <label class="form-label small fw-semibold">Simulated Payment Method</label>
+          <div class="d-grid gap-2">
+            <label class="form-check p-2 px-3 rounded border border-secondary border-opacity-50">
+              <input class="form-check-input me-2" type="radio" name="payment_method" value="UPI" checked />
+              <span class="small fw-semibold">Simulated UPI</span>
+            </label>
+            <label class="form-check p-2 px-3 rounded border border-secondary border-opacity-50">
+              <input class="form-check-input me-2" type="radio" name="payment_method" value="CARD" />
+              <span class="small fw-semibold">Simulated Card</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button>
+          <button type="submit" class="btn btn-mm-primary">Confirm Snack Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

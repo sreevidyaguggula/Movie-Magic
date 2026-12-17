@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MovieMagicDynamoDBTablesAndIndexes",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Users",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Users/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Movies",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Movies/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Theatres",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Theatres/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Shows",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Shows/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Bookings",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Bookings/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Seats",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Snacks",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_Snacks/index/*",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_SnackOrders",
+        "arn:aws:dynamodb:ap-south-1:YOUR_ACCOUNT_ID:table/MovieMagic_SnackOrders/index/*"
+      ]
+    },
+    {
+      "Sid": "MovieMagicSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:ap-south-1:YOUR_ACCOUNT_ID:MovieMagicNotifications"
+    }
+  ]
+}

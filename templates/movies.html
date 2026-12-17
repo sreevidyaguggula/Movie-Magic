@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Movies — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+      <h1 class="fw-bold mb-1">Now Showing</h1>
+      <p class="text-muted-mm mb-0">Discover movies and pick your preferred showtime.</p>
+    </div>
+    <span class="badge bg-dark border border-secondary px-3 py-2">{{ movies|length }} Movie(s) Found</span>
+  </div>
+
+  <!-- Search & Filters -->
+  <form method="GET" action="{{ url_for('movies') }}" class="mm-surface p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search by movie name or keyword..." />
+      </div>
+      <div class="col-md-2">
+        <select name="genre" class="form-select">
+          <option value="">All Genres</option>
+          {% for g in genres %}
+          <option value="{{ g }}" {% if selected_genre == g %}selected{% endif %}>{{ g }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="language" class="form-select">
+          <option value="">All Languages</option>
+          {% for lang in languages %}
+          <option value="{{ lang }}" {% if selected_language == lang %}selected{% endif %}>{{ lang }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="location" class="form-select">
+          <option value="">All Cities</option>
+          {% for city in cities %}
+          <option value="{{ city }}" {% if selected_location == city %}selected{% endif %}>{{ city }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-mm-primary flex-grow-1">Filter</button>
+        <a href="{{ url_for('movies') }}" class="btn btn-outline-secondary" title="Reset Filters"><i class="bi bi-arrow-counterclockwise"></i></a>
+      </div>
+    </div>
+  </form>
+
+  <div class="row g-4">
+    {% for movie in movies %}
+    <div class="col-sm-6 col-lg-4">
+      <div class="movie-card">
+        <div class="movie-poster-wrap">
+          <img src="{{ movie.poster_url }}" alt="{{ movie.movie_name }}" />
+          <span class="rating-pill"><i class="bi bi-star-fill text-warning me-1"></i>{{ movie.rating }}</span>
+        </div>
+        <div class="p-4 d-flex flex-column flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h5 class="fw-bold text-white mb-0">{{ movie.movie_name }}</h5>
+            <span class="badge bg-purple text-bg-primary">{{ movie.language }}</span>
+          </div>
+          <div class="small text-muted-mm mb-2">
+            <span class="me-2"><i class="bi bi-tag me-1"></i>{{ movie.genre }}</span>
+            <span class="me-2"><i class="bi bi-clock me-1"></i>{{ movie.duration }}</span>
+            <span><i class="bi bi-calendar3 me-1"></i>{{ movie.release_date }}</span>
+          </div>
+          <p class="text-muted-mm small mb-3">{{ movie.description }}</p>
+
+          <div class="p-2 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25 small mb-3 mt-auto">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted-mm">Ticket Price</span>
+              <span class="fw-bold text-info">₹{{ movie.display_price }}</span>
+            </div>
+            <div class="mb-1 text-truncate" title="{{ movie.available_theatres | join(', ') }}">
+              <span class="text-muted-mm">Theatres:</span>
+              <span class="text-white">{{ movie.available_theatres[:2] | join(', ') if movie.available_theatres else 'Coming Soon' }}{% if movie.available_theatres|length > 2 %} +{{ movie.available_theatres|length - 2 }} more{% endif %}</span>
+            </div>
+            <div class="text-truncate" title="{{ movie.show_timings | join(', ') }}">
+              <span class="text-muted-mm">Timings:</span>
+              <span class="text-success">{{ movie.show_timings[:3] | join(' · ') if movie.show_timings else 'TBA' }}</span>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('movie_details', movie_id=movie.movie_id) }}" class="btn btn-mm-outline flex-grow-1">
+              <i class="bi bi-info-circle me-1"></i>View Details
+            </a>
+            <a href="{{ url_for('seats', show_id=movie.first_show_id) if movie.first_show_id else url_for('movie_details', movie_id=movie.movie_id) }}" class="btn btn-mm-primary flex-grow-1">
+              <i class="bi bi-ticket-perforated me-1"></i>Book Tickets
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+      <div class="mm-surface p-5 text-center">
+        <i class="bi bi-film fs-1 text-muted-mm"></i>
+        <h4 class="mt-3">No matching movies found</h4>
+        <p class="text-muted-mm">Try clearing your filters or searching with a different keyword.</p>
+        <a href="{{ url_for('movies') }}" class="btn btn-mm-outline">Show All Movies</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

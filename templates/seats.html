@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}Select Seats — {{ movie.movie_name }} — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mm-surface p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-50 mb-2">
+          {{ movie.language }} · {{ movie.genre }}
+        </span>
+        <h2 class="fw-bold mb-1">{{ movie.movie_name }}</h2>
+        <p class="text-muted-mm mb-0">
+          <i class="bi bi-building me-1"></i>{{ theatre.theatre_name }} ({{ theatre.city }}) &nbsp;|&nbsp;
+          <i class="bi bi-calendar-event me-1"></i>{{ show.show_date }} &nbsp;|&nbsp;
+          <i class="bi bi-clock me-1"></i>{{ show.show_time }}
+        </p>
+      </div>
+      <div class="text-md-end">
+        <div class="fs-4 fw-bold text-white">₹{{ show.ticket_price }} <span class="fs-6 fw-normal text-muted-mm">/ ticket</span></div>
+        <div class="small text-success">{{ available_count }} seats available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Interactive Seat Layout -->
+    <div class="col-lg-8">
+      <div class="mm-surface p-4">
+        <div class="text-center mb-4">
+          <div class="cinema-screen"></div>
+          <div class="small text-uppercase tracking-wide text-muted-mm fw-semibold">All eyes this way — Screen</div>
+        </div>
+
+        <div id="seatLimitAlert" class="alert alert-warning d-none py-2 small" role="alert">
+          You can select up to 10 seats per booking.
+        </div>
+
+        <div id="seatMapContainer" class="seat-grid-scroll py-2" data-ticket-price="{{ show.ticket_price }}" data-max-seats="10">
+          {% for row_letter, seats in seat_rows.items() %}
+          <div class="seat-row">
+            <span class="seat-row-label">{{ row_letter }}</span>
+            {% for seat in seats %}
+              {% if seat.status == 'AVAILABLE' %}
+              <button type="button"
+                      class="seat-btn seat-available"
+                      data-seat-id="{{ seat.seat_id }}"
+                      data-seat-status="AVAILABLE"
+                      aria-pressed="false"
+                      title="{{ seat.seat_id }} (Available)">
+                {{ seat.seat_id }}
+              </button>
+              {% elif seat.status == 'BOOKED' %}
+              <button type="button"
+                      class="seat-btn seat-booked"
+                      disabled
+                      title="{{ seat.seat_id }} (Booked)">
+                {{ seat.seat_id }}
+              </button>
+              {% else %}
+              <button type="button"
+                      class="seat-btn seat-blocked"
+                      disabled
+                      title="{{ seat.seat_id }} (Unavailable)">
+                {{ seat.seat_id }}
+              </button>
+              {% endif %}
+            {% endfor %}
+            <span class="seat-row-label">{{ row_letter }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Legend -->
+        <div class="d-flex flex-wrap justify-content-center gap-4 mt-4 pt-3 border-top border-secondary border-opacity-25 small text-muted-mm">
+          <span><span class="seat-legend-box seat-available me-2"></span>Available</span>
+          <span><span class="seat-legend-box seat-selected me-2"></span>Selected</span>
+          <span><span class="seat-legend-box seat-booked me-2"></span>Booked</span>
+          <span><span class="seat-legend-box seat-blocked me-2"></span>Blocked</span>
+        </div>
+      </div>
+
+      <!-- Inline Snacks & Beverages Add-On -->
+      <div class="mm-surface p-4 mt-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-cup-straw text-warning me-2"></i>Add Snacks &amp; Beverages</h5>
+            <p class="text-muted-mm small mb-0">Pre-order popcorn, drinks, or combos to your movie booking.</p>
+          </div>
+          <a href="{{ url_for('snacks') }}" class="btn btn-sm btn-mm-outline">Full Snack Menu</a>
+        </div>
+        <div class="row g-2">
+          {% for snk in snacks %}
+          <div class="col-sm-6 col-md-4">
+            <div class="p-2 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex gap-2 align-items-center mb-2">
+                <img src="{{ snk.image_url }}" alt="{{ snk.snack_name }}" width="48" height="36" class="rounded object-fit-cover" />
+                <div class="flex-grow-1 min-w-0">
+                  <div class="fw-semibold small text-white text-truncate">{{ snk.snack_name }}</div>
+                  <div class="small text-info fw-bold">₹{{ snk.price }}</div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-1">
+                <button type="button" class="btn btn-sm btn-mm-primary flex-grow-1" data-snack-add="{{ snk.snack_id }}">
+                  <i class="bi bi-plus-lg me-1"></i>Add
+                </button>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-outline-secondary" data-snack-id="{{ snk.snack_id }}" data-snack-delta="-1" aria-label="Remove one">-</button>
+                  <button type="button" class="btn btn-outline-secondary" data-snack-id="{{ snk.snack_id }}" data-snack-delta="1" aria-label="Add one">+</button>
+                </div>
+              </div>
+              <span class="badge bg-purple text-bg-primary mt-2 {% if not snack_cart['items'] or snk.snack_id not in (snack_cart['items'] | map(attribute='snack_id') | list) %}d-none{% endif %}"
+                    data-snack-qty-badge="{{ snk.snack_id }}">
+                {% for ci in snack_cart['items'] %}{% if ci.snack_id == snk.snack_id %}{{ ci.quantity }} in cart{% endif %}{% endfor %}
+              </span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Summary & Simulated Payment Trigger -->
+    <div class="col-lg-4">
+      <div class="mm-surface p-4 sticky-top" style="top: 84px;">
+        <input type="hidden" id="snackCartInitialTotal" value="{{ snack_cart.total_amount }}" />
+        <h4 class="fw-bold mb-3">Booking Summary</h4>
+        <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+          <span class="text-muted-mm">Selected Seats</span>
+          <span id="selectedSeatsDisplay" class="fw-bold text-white text-end">None</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+          <span class="text-muted-mm">Tickets</span>
+          <span id="seatCountDisplay" class="fw-bold">0</span>
+        </div>
+        <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+          <span class="text-muted-mm">Movie Ticket Charges</span>
+          <span id="ticketChargesDisplay" class="fw-semibold">₹0</span>
+        </div>
+        <div class="py-2 border-bottom border-secondary border-opacity-25">
+          <div class="d-flex justify-content-between">
+            <span class="text-muted-mm">Snack Charges</span>
+            <span id="snackChargesDisplay" class="fw-semibold text-warning">₹{{ snack_cart.total_amount }}</span>
+          </div>
+          <div id="seatPageSnackList" class="mt-1 text-muted-mm small">
+            {% if snack_cart['items'] %}
+              {% for item in snack_cart['items'] %}
+              <div class="d-flex justify-content-between small">
+                <span>{{ item.snack_name }} × {{ item.quantity }}</span>
+                <span>₹{{ item.subtotal }}</span>
+              </div>
+              {% endfor %}
+            {% else %}
+              <span class="text-muted-mm">No snacks selected</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="d-flex justify-content-between py-3 fs-5 fw-bold">
+          <span>Final Total</span>
+          <span id="totalAmountDisplay" class="text-info">₹{{ snack_cart.total_amount }}</span>
+        </div>
+
+        <div class="alert alert-dark border border-secondary border-opacity-50 small mb-3">
+          <i class="bi bi-info-circle text-info me-1"></i>
+          <strong>Simulated Payment:</strong> This college project uses a mock payment checkout. No real money is collected.
+        </div>
+
+        {% if current_user and current_user.role == 'admin' %}
+          <div class="alert alert-warning small mb-0">
+            Signed in as Administrator. Please log out or use a customer account to book seats.
+          </div>
+        {% else %}
+          <button type="button"
+                  id="openPaymentModalBtn"
+                  class="btn btn-mm-primary w-100 py-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#simulatedPaymentModal"
+                  disabled>
+            <i class="bi bi-check2-circle me-1"></i>Confirm Booking
+          </button>
+          {% if not current_user %}
+          <p class="text-center text-muted-mm small mt-2 mb-0">
+            Already registered? <a href="{{ url_for('login', next=url_for('seats', show_id=show.show_id)) }}" class="text-info text-decoration-none">Sign in</a> to save to My Bookings.
+          </p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Simulated Payment Modal -->
+<div class="modal fade" id="simulatedPaymentModal" tabindex="-1" aria-labelledby="simulatedPaymentLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark border border-secondary">
+      <div class="modal-header border-secondary">
+        <h5 class="modal-title fw-bold" id="simulatedPaymentLabel">
+          <i class="bi bi-shield-check text-success me-2"></i>Ticket Details &amp; Simulated Checkout
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="bookingPaymentForm" method="POST" action="{{ url_for('book_tickets', show_id=show.show_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="hidden" name="selected_seats" id="selectedSeatsInput" value="" />
+        <input type="hidden" name="snack_cart_json" id="snackCartJsonInput" value="" />
+        <div class="modal-body">
+          <div class="alert alert-info small">
+            <i class="bi bi-credit-card me-1"></i>
+            <strong>Mock Payment Gateway:</strong> Payment is simulated for demonstration only. No real card or UPI transaction occurs.
+          </div>
+          <div class="p-3 rounded bg-black bg-opacity-50 border border-secondary border-opacity-50 mb-3">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted-mm">Movie</span>
+              <span class="fw-semibold">{{ movie.movie_name }}</span>
+            </div>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted-mm">Seats</span>
+              <span id="modalSeatsDisplay" class="fw-semibold">-</span>
+            </div>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted-mm">Ticket Charges</span>
+              <span id="modalTicketDisplay" class="fw-semibold">₹0</span>
+            </div>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted-mm">Snack Charges</span>
+              <span id="modalSnackDisplay" class="fw-semibold text-warning">₹{{ snack_cart.total_amount }}</span>
+            </div>
+            <div class="d-flex justify-content-between fw-bold mt-2 pt-2 border-top border-secondary border-opacity-25">
+              <span>Payable Total</span>
+              <span id="modalTotalDisplay" class="text-info">₹0</span>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="customer_name" class="form-label small fw-semibold">Full Name</label>
+              <input type="text"
+                     class="form-control form-control-sm"
+                     id="customer_name"
+                     name="customer_name"
+                     required
+                     minlength="2"
+                     maxlength="80"
+                     value="{{ current_user.name if current_user else '' }}"
+                     placeholder="Your full name" />
+            </div>
+            <div class="col-md-6">
+              <label for="customer_email" class="form-label small fw-semibold">Email for Confirmation</label>
+              <input type="email"
+                     class="form-control form-control-sm"
+                     id="customer_email"
+                     name="customer_email"
+                     required
+                     value="{{ current_user.email if current_user else '' }}"
+                     placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <label class="form-label fw-semibold">Select Simulated Payment Method</label>
+          <div class="d-grid gap-2">
+            <label class="form-check p-3 rounded border border-secondary border-opacity-50">
+              <input class="form-check-input me-2" type="radio" name="payment_method" value="UPI" checked />
+              <span class="fw-semibold">Simulated UPI (Instant Demo)</span>
+            </label>
+            <label class="form-check p-3 rounded border border-secondary border-opacity-50">
+              <input class="form-check-input me-2" type="radio" name="payment_method" value="CARD" />
+              <span class="fw-semibold">Simulated Debit / Credit Card</span>
+            </label>
+            <label class="form-check p-3 rounded border border-secondary border-opacity-50">
+              <input class="form-check-input me-2" type="radio" name="payment_method" value="NETBANKING" />
+              <span class="fw-semibold">Simulated NetBanking</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button>
+          <button type="submit" id="confirmSimulatedPayBtn" class="btn btn-mm-primary">
+            Complete Simulated Payment
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#291709"/>
+    </linearGradient>
+    <radialGradient id="chakra" cx="50%" cy="38%" r="38%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#050816" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <circle cx="200" cy="215" r="145" fill="url(#chakra)"/>
+  <circle cx="200" cy="215" r="88" fill="none" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <polygon points="200,115 268,260 132,260" fill="none" stroke="#A78BFA" stroke-width="2.5"/>
+  <text x="200" y="72" text-anchor="middle" fill="#FDE68A" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="5">SCI-FI MYTHOLOGY EPIC</text>
+  <text x="200" y="445" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="38" font-weight="900" letter-spacing="2">KALKI 2898 AD</text>
+  <text x="200" y="482" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="14" letter-spacing="4">THE FUTURE UNFOLDS</text>
+  <rect x="125" y="512" width="150" height="28" rx="14" fill="#6D28D9" fill-opacity="0.45" stroke="#FCD34D"/>
+  <text x="200" y="531" text-anchor="middle" fill="#FEF3C7" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">SCI-FI · TELUGU · 8.8 ★</text>
+</svg>

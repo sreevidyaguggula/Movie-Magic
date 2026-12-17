@@ -1,0 +1,361 @@
+/* Movie Magic - Dark Cinematic Theme */
+:root {
+  --mm-bg: #070a13;
+  --mm-bg-elevated: #0d1324;
+  --mm-card: #11192f;
+  --mm-border: rgba(148, 163, 184, 0.16);
+  --mm-purple: #8b5cf6;
+  --mm-purple-dark: #6d28d9;
+  --mm-red: #ef4444;
+  --mm-red-dark: #dc2626;
+  --mm-green: #10b981;
+  --mm-text: #f8fafc;
+  --mm-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14), transparent 36%),
+              radial-gradient(circle at 88% 12%, rgba(239, 68, 68, 0.12), transparent 32%),
+              var(--mm-bg);
+  color: var(--mm-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar */
+.mm-navbar {
+  background: rgba(7, 10, 19, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.mm-navbar .nav-link {
+  color: #cbd5e1;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.mm-navbar .nav-link:hover,
+.mm-navbar .nav-link.active {
+  color: #ffffff;
+}
+
+.brand-wordmark {
+  background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 55%, #f87171 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Buttons */
+.btn-mm-primary {
+  background: linear-gradient(135deg, var(--mm-purple) 0%, var(--mm-red) 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-mm-primary:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 30px rgba(239, 68, 68, 0.34);
+}
+
+.btn-mm-outline {
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: #e9d5ff;
+  background: rgba(139, 92, 246, 0.08);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-mm-outline:hover {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: var(--mm-purple);
+  color: #fff;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  padding: 5.5rem 0 4.5rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(13, 19, 36, 0.6) 0%, rgba(7, 10, 19, 0.95) 100%);
+  border-bottom: 1px solid var(--mm-border);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #ddd6fe;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.5vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(120deg, #a78bfa 0%, #f472b6 50%, #ef4444 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cards & Surfaces */
+.mm-surface {
+  background: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 1.1rem;
+}
+
+.movie-card {
+  background: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45);
+}
+
+.movie-poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 2.85;
+  overflow: hidden;
+  background: #0a0f1e;
+}
+
+.movie-poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-poster-wrap img {
+  transform: scale(1.04);
+}
+
+.rating-pill {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(7, 10, 19, 0.86);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  background-color: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #0e1629;
+  border-color: var(--mm-purple);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.22);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+/* Cinema Seat Map */
+.cinema-screen {
+  height: 14px;
+  width: min(520px, 90%);
+  margin: 0 auto 0.6rem;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.9), rgba(239, 68, 68, 0.85), transparent);
+  border-radius: 50% / 100% 100% 0 0;
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45);
+}
+
+.seat-grid-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.seat-row-label {
+  width: 24px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--mm-muted);
+  font-size: 0.85rem;
+}
+
+.seat-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 8px 8px 4px 4px;
+  border: 1px solid transparent;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.seat-available {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+
+.seat-available:hover {
+  transform: translateY(-2px);
+  background: rgba(16, 185, 129, 0.35);
+}
+
+.seat-selected {
+  background: var(--mm-purple);
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.65);
+  transform: scale(1.05);
+}
+
+.seat-booked {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.seat-blocked {
+  background: rgba(100, 116, 139, 0.25);
+  border-color: rgba(100, 116, 139, 0.5);
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.seat-legend-box {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+/* Tables */
+.table-mm {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e2e8f0;
+  --bs-table-border-color: rgba(148, 163, 184, 0.16);
+}
+
+.table-mm thead th {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+/* Footer */
+.mm-footer {
+  background: #050810;
+  border-top: 1px solid var(--mm-border);
+}
+
+.text-muted-mm {
+  color: var(--mm-muted) !important;
+}
+
+/* Snack Cards & Cart */
+.snack-card {
+  background: var(--mm-card);
+  border: 1px solid var(--mm-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.snack-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.snack-img-wrap {
+  aspect-ratio: 16 / 11;
+  background: #0a0f1e;
+  overflow: hidden;
+  position: relative;
+}
+
+.snack-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.snack-price-badge {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  background: rgba(7, 10, 19, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  color: #f8fafc;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+

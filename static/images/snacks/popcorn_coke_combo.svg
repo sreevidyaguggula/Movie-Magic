@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2E1065"/><stop offset="100%" stop-color="#0B1120"/></linearGradient></defs>
+  <rect width="320" height="220" rx="16" fill="url(#bg)"/>
+  <circle cx="96" cy="74" r="17" fill="#FEF08A"/><circle cx="118" cy="66" r="20" fill="#FDE047"/><circle cx="140" cy="76" r="16" fill="#FACC15"/>
+  <polygon points="78,86 158,86 146,180 90,180" fill="#EF4444"/>
+  <polygon points="94,86 110,86 106,180 97,180" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M222 44 L236 44 L224 82" stroke="#F8FAFC" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="184" y="78" width="62" height="12" rx="4" fill="#E2E8F0"/>
+  <polygon points="188,90 242,90 234,180 196,180" fill="#DC2626"/>
+  <text x="160" y="206" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="1">POPCORN + COKE</text>
+</svg>

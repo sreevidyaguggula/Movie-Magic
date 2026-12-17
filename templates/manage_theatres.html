@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Manage Theatres — Admin — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% include "_admin_nav.html" %}
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-info me-2"></i>Add Theatre</h5>
+        <form method="POST" action="{{ url_for('manage_theatres') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="mb-2">
+            <label class="form-label small">Theatre Name</label>
+            <input type="text" name="theatre_name" class="form-control form-control-sm" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Address</label>
+            <input type="text" name="address" class="form-control form-control-sm" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">City</label>
+            <input type="text" name="city" class="form-control form-control-sm" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small">Location</label>
+            <input type="text" name="location" class="form-control form-control-sm" required placeholder="Area, City" />
+          </div>
+          <button type="submit" class="btn btn-mm-primary btn-sm w-100">Add Theatre</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3">Partner Theatres ({{ theatres|length }})</h5>
+        <div class="d-grid gap-3">
+          {% for th in theatres %}
+          <div class="p-3 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+              <div>
+                <h6 class="fw-bold mb-1">{{ th.theatre_name }}</h6>
+                <div class="small text-muted-mm">{{ th.address }} · {{ th.location }} ({{ th.city }})</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-mm-outline" type="button" data-bs-toggle="collapse" data-bs-target="#editTheatre-{{ loop.index }}">
+                  <i class="bi bi-pencil"></i> Edit
+                </button>
+                <form method="POST" action="{{ url_for('delete_theatre', theatre_id=th.theatre_id) }}" onsubmit="return confirm('Delete this theatre?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </div>
+            </div>
+            <div class="collapse mt-3" id="editTheatre-{{ loop.index }}">
+              <form method="POST" action="{{ url_for('edit_theatre', theatre_id=th.theatre_id) }}" class="row g-2 pt-2 border-top border-secondary border-opacity-25">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <div class="col-md-6"><input type="text" name="theatre_name" class="form-control form-control-sm" value="{{ th.theatre_name }}" required /></div>
+                <div class="col-md-6"><input type="text" name="city" class="form-control form-control-sm" value="{{ th.city }}" required /></div>
+                <div class="col-md-6"><input type="text" name="address" class="form-control form-control-sm" value="{{ th.address }}" required /></div>
+                <div class="col-md-6"><input type="text" name="location" class="form-control form-control-sm" value="{{ th.location }}" required /></div>
+                <div class="col-12 text-end"><button type="submit" class="btn btn-sm btn-success">Update Theatre</button></div>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

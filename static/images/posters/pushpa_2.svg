@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C0707"/>
+      <stop offset="52%" stop-color="#7F1D1D"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1C0707" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <circle cx="200" cy="215" r="155" fill="url(#glow)"/>
+  <path d="M90 320 L125 180 L155 320 Z M165 320 L200 140 L235 320 Z M245 320 L275 185 L310 320 Z" fill="#0F0505" opacity="0.65"/>
+  <rect x="70" y="340" width="260" height="4" fill="#FDBA74" opacity="0.6"/>
+  <text x="200" y="72" text-anchor="middle" fill="#FED7AA" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="5">THE RULE BEGINS</text>
+  <text x="200" y="445" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="38" font-weight="900" letter-spacing="2">PUSHPA 2</text>
+  <text x="200" y="482" text-anchor="middle" fill="#FDBA74" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="5">THE RULE</text>
+  <rect x="125" y="512" width="150" height="28" rx="14" fill="#DC2626" fill-opacity="0.45" stroke="#FB923C"/>
+  <text x="200" y="531" text-anchor="middle" fill="#FFF7ED" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">ACTION · TELUGU · 8.7 ★</text>
+</svg>

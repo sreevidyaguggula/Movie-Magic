@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% include "_admin_nav.html" %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="mm-surface p-4">
+        <div class="text-muted-mm small">Total Movies</div>
+        <div class="display-6 fw-bold text-white">{{ stats.total_movies }}</div>
+        <a href="{{ url_for('manage_movies') }}" class="small text-info text-decoration-none">Manage movies &rarr;</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="mm-surface p-4">
+        <div class="text-muted-mm small">Total Theatres</div>
+        <div class="display-6 fw-bold text-white">{{ stats.total_theatres }}</div>
+        <a href="{{ url_for('manage_theatres') }}" class="small text-info text-decoration-none">Manage theatres &rarr;</a>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="mm-surface p-4">
+        <div class="text-muted-mm small">Total Bookings</div>
+        <div class="display-6 fw-bold text-white">{{ stats.total_bookings }}</div>
+        <div class="small text-success">Simulated Revenue: ₹{{ stats.confirmed_revenue }}</div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="mm-surface p-4">
+        <div class="text-muted-mm small">Registered Users</div>
+        <div class="display-6 fw-bold text-white">{{ stats.total_users }}</div>
+        <a href="{{ url_for('manage_users') }}" class="small text-info text-decoration-none">View users &rarr;</a>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="mm-surface p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="text-muted-mm small me-2">Snacks Menu &amp; Orders:</span>
+          <strong class="text-white">{{ stats.total_snacks }} menu items</strong> ·
+          <strong class="text-warning">{{ stats.total_snack_orders }} snack order(s)</strong>
+        </div>
+        <a href="{{ url_for('manage_snacks') }}" class="btn btn-sm btn-mm-outline">
+          <i class="bi bi-cup-straw me-1"></i>Manage Snacks
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mm-surface p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold mb-0">Recent Bookings</h4>
+      <a href="{{ url_for('manage_bookings') }}" class="btn btn-sm btn-mm-outline">View All Bookings</a>
+    </div>
+    {% if recent_bookings %}
+    <div class="table-responsive">
+      <table class="table table-mm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Movie</th>
+            <th>Theatre</th>
+            <th>Seats</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in recent_bookings %}
+          <tr>
+            <td class="fw-bold text-info">{{ b.booking_id }}</td>
+            <td>{{ b.customer_name or b.user_id }}</td>
+            <td>{{ b.movie_name }}</td>
+            <td>{{ b.theatre_name }}</td>
+            <td>{{ b.selected_seats | join(', ') }}</td>
+            <td>₹{{ b.total_amount }}</td>
+            <td>
+              <span class="badge {% if b.booking_status == 'CONFIRMED' %}text-bg-success{% else %}text-bg-danger{% endif %}">
+                {{ b.booking_status }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted-mm mb-0">No bookings recorded yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

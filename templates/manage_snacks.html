@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Manage Snacks — Admin — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  {% include "_admin_nav.html" %}
+
+  <div class="row g-4">
+    <!-- Add New Snack -->
+    <div class="col-lg-4">
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-warning me-2"></i>Add New Snack</h5>
+        <form method="POST" action="{{ url_for('manage_snacks') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div class="mb-2">
+            <label class="form-label small">Snack Name</label>
+            <input type="text" name="snack_name" class="form-control form-control-sm" required placeholder="Caramel Popcorn" />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small">Category</label>
+              <select name="category" class="form-select form-select-sm" required>
+                <option value="Popcorn">Popcorn</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Combos">Combos</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small">Price (₹)</label>
+              <input type="number" name="price" class="form-control form-control-sm" required min="10" max="5000" value="150" />
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Snack Image URL</label>
+            <input type="text" name="image_url" class="form-control form-control-sm" required value="/static/images/snacks/regular_popcorn.svg" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small">Description</label>
+            <textarea name="description" class="form-control form-control-sm" rows="2" placeholder="Freshly prepared cinema treat"></textarea>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="available" id="newSnackAvail" checked />
+            <label class="form-check-label small" for="newSnackAvail">Available for purchase</label>
+          </div>
+          <button type="submit" class="btn btn-mm-primary btn-sm w-100">Add Snack</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Snacks List -->
+    <div class="col-lg-8">
+      <div class="mm-surface p-4 mb-4">
+        <h5 class="fw-bold mb-3">Snack Menu Items ({{ snacks|length }})</h5>
+        <div class="d-grid gap-3">
+          {% for snk in snacks %}
+          <div class="p-3 rounded bg-black bg-opacity-40 border border-secondary border-opacity-25">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+              <div class="d-flex gap-3 align-items-center">
+                <img src="{{ snk.image_url }}" alt="{{ snk.snack_name }}" width="72" height="50" class="rounded object-fit-cover" />
+                <div>
+                  <div class="d-flex align-items-center gap-2">
+                    <h6 class="fw-bold mb-0">{{ snk.snack_name }}</h6>
+                    <span class="badge {% if snk.available %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                      {% if snk.available %}Available{% else %}Out of Stock{% endif %}
+                    </span>
+                  </div>
+                  <div class="small text-muted-mm">{{ snk.category }} · <strong class="text-info">₹{{ snk.price }}</strong></div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <form method="POST" action="{{ url_for('toggle_snack', snack_id=snk.snack_id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-warning" title="Toggle Availability">
+                    {% if snk.available %}Mark Unavailable{% else %}Mark Available{% endif %}
+                  </button>
+                </form>
+                <button class="btn btn-sm btn-mm-outline" type="button" data-bs-toggle="collapse" data-bs-target="#editSnack-{{ loop.index }}">
+                  <i class="bi bi-pencil"></i> Edit
+                </button>
+                <form method="POST" action="{{ url_for('delete_snack', snack_id=snk.snack_id) }}" onsubmit="return confirm('Delete this snack item?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                </form>
+              </div>
+            </div>
+
+            <div class="collapse mt-3" id="editSnack-{{ loop.index }}">
+              <form method="POST" action="{{ url_for('edit_snack', snack_id=snk.snack_id) }}" class="row g-2 pt-2 border-top border-secondary border-opacity-25">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <div class="col-md-4"><input type="text" name="snack_name" class="form-control form-control-sm" value="{{ snk.snack_name }}" required /></div>
+                <div class="col-md-3">
+                  <select name="category" class="form-select form-select-sm">
+                    <option value="Popcorn" {% if snk.category == 'Popcorn' %}selected{% endif %}>Popcorn</option>
+                    <option value="Beverages" {% if snk.category == 'Beverages' %}selected{% endif %}>Beverages</option>
+                    <option value="Combos" {% if snk.category == 'Combos' %}selected{% endif %}>Combos</option>
+                  </select>
+                </div>
+                <div class="col-md-2"><input type="number" name="price" class="form-control form-control-sm" value="{{ snk.price }}" min="10" max="5000" required /></div>
+                <div class="col-md-3 d-flex align-items-center">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="available" id="avail-{{ loop.index }}" {% if snk.available %}checked{% endif %} />
+                    <label class="form-check-label small" for="avail-{{ loop.index }}">Available</label>
+                  </div>
+                </div>
+                <div class="col-md-6"><input type="text" name="image_url" class="form-control form-control-sm" value="{{ snk.image_url }}" required /></div>
+                <div class="col-md-6"><input type="text" name="description" class="form-control form-control-sm" value="{{ snk.description }}" /></div>
+                <div class="col-12 text-end"><button type="submit" class="btn btn-sm btn-success">Save Changes</button></div>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Recent Snack Orders -->
+      <div class="mm-surface p-4">
+        <h5 class="fw-bold mb-3">Recent Snack Orders ({{ snack_orders|length }})</h5>
+        {% if snack_orders %}
+        <div class="table-responsive">
+          <table class="table table-mm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Linked Booking</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ord in snack_orders %}
+              <tr>
+                <td class="fw-bold text-info small">{{ ord.order_id }}</td>
+                <td class="small">{{ ord.customer_name }}<br/><span class="text-muted-mm">{{ ord.customer_email }}</span></td>
+                <td class="small">{{ ord.booking_id }}</td>
+                <td class="small">
+                  {% for it in ord['items'] %}{{ it.snack_name }} ×{{ it.quantity }}{% if not loop.last %}, {% endif %}{% endfor %}
+                </td>
+                <td class="fw-bold">₹{{ ord.total_amount }}</td>
+                <td>
+                  <span class="badge {% if ord.order_status == 'CONFIRMED' %}text-bg-success{% else %}text-bg-danger{% endif %}">{{ ord.order_status }}</span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted-mm mb-0 small">No snack orders placed yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

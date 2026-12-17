@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Theatres — Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mb-4">
+    <h1 class="fw-bold mb-1">Partner Theatres</h1>
+    <p class="text-muted-mm">Browse multiplexes by city and pick an active showtime.</p>
+  </div>
+
+  <form method="GET" action="{{ url_for('theatres') }}" class="mm-surface p-3 mb-4">
+    <div class="row g-2 align-items-center">
+      <div class="col-md-4">
+        <select name="city" class="form-select">
+          <option value="">All Cities</option>
+          {% for c in cities %}
+          <option value="{{ c }}" {% if selected_city == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-5">
+        <select name="movie_id" class="form-select">
+          <option value="">All Movies</option>
+          {% for m in movies_list %}
+          <option value="{{ m.movie_id }}" {% if selected_movie_id == m.movie_id %}selected{% endif %}>{{ m.movie_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-mm-primary flex-grow-1">Apply Filter</button>
+        <a href="{{ url_for('theatres') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise"></i></a>
+      </div>
+    </div>
+  </form>
+
+  <div class="d-grid gap-4">
+    {% for card in theatre_cards %}
+    <div class="mm-surface p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1">{{ card.theatre.theatre_name }}</h4>
+          <p class="text-muted-mm small mb-0">
+            <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ card.theatre.address }} · {{ card.theatre.location }}
+          </p>
+        </div>
+        <span class="badge rounded-pill text-bg-dark border border-secondary px-3 py-2">{{ card.theatre.city }}</span>
+      </div>
+
+      {% if card.shows %}
+      <div class="row g-2">
+        {% for sh in card.shows %}
+        <div class="col-md-6 col-lg-4">
+          <a href="{{ url_for('seats', show_id=sh.show_id) }}" class="btn btn-mm-outline w-100 text-start p-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-white">{{ sh.movie_name }}</span>
+              <span class="badge text-bg-dark border border-secondary">₹{{ sh.ticket_price }}</span>
+            </div>
+            <div class="small text-muted-mm mt-1">
+              {{ sh.show_date }} · <strong>{{ sh.show_time }}</strong> · <span class="text-success">{{ sh.available_seats }}/{{ sh.total_seats }} available</span>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-muted-mm small mb-0">No matching shows scheduled at this theatre.</p>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="mm-surface p-5 text-center text-muted-mm">
+      No theatres match your selected filter.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

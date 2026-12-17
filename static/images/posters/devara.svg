@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04101E"/>
+      <stop offset="55%" stop-color="#0F2942"/>
+      <stop offset="100%" stop-color="#1E070A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <circle cx="200" cy="185" r="78" fill="#DC2626" fill-opacity="0.82"/>
+  <path d="M0 285 Q100 250 200 285 T400 285 L400 360 L0 360 Z" fill="#071B2E" opacity="0.9"/>
+  <path d="M0 315 Q100 285 200 315 T400 315" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity="0.6"/>
+  <text x="200" y="72" text-anchor="middle" fill="#93C5FD" font-family="Segoe UI, sans-serif" font-size="13" letter-spacing="5">RED SEA CHRONICLES</text>
+  <text x="200" y="452" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="44" font-weight="900" letter-spacing="4">DEVARA</text>
+  <text x="200" y="486" text-anchor="middle" fill="#F87171" font-family="Segoe UI, sans-serif" font-size="14" letter-spacing="4">FEAR HAS A NEW NAME</text>
+  <rect x="125" y="512" width="150" height="28" rx="14" fill="#991B1B" fill-opacity="0.45" stroke="#60A5FA"/>
+  <text x="200" y="531" text-anchor="middle" fill="#EFF6FF" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">ACTION · TELUGU · 8.3 ★</text>
+</svg>
