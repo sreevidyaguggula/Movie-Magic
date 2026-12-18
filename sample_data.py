@@ -35,7 +35,7 @@ SAMPLE_MOVIES = [
             "facing relentless rivalry from SP Bhanwar Singh Shekhawat."
         ),
         "release_date": "2024-12-05",
-        "poster_url": "/static/images/posters/pushpa_2.svg",
+        "poster_url": "/static/images/posters/push.jpeg",
         "ticket_price": 250,
         "is_active": True,
     },
@@ -51,7 +51,7 @@ SAMPLE_MOVIES = [
             "protecting a sacred unborn child foretold to usher in a new era."
         ),
         "release_date": "2024-06-27",
-        "poster_url": "/static/images/posters/kalki_2898_ad.svg",
+        "poster_url": "/static/images/posters/kal.jpeg",
         "ticket_price": 250,
         "is_active": True,
     },
@@ -67,7 +67,7 @@ SAMPLE_MOVIES = [
             "Red Sea, leaving behind a legacy of mystery and dread."
         ),
         "release_date": "2024-09-27",
-        "poster_url": "/static/images/posters/devara.svg",
+        "poster_url": "/static/images/posters/dev.jpeg",
         "ticket_price": 200,
         "is_active": True,
     },
@@ -83,7 +83,7 @@ SAMPLE_MOVIES = [
             "brokers to restore clean and fair elections."
         ),
         "release_date": "2025-01-10",
-        "poster_url": "/static/images/posters/game_changer.svg",
+        "poster_url": "/static/images/posters/game.jpeg",
         "ticket_price": 200,
         "is_active": True,
     },
@@ -99,7 +99,7 @@ SAMPLE_MOVIES = [
             "a sacred relic and rises to defend his people."
         ),
         "release_date": "2024-01-12",
-        "poster_url": "/static/images/posters/hanu_man.svg",
+        "poster_url": "/static/images/posters/hanu.jpeg",
         "ticket_price": 200,
         "is_active": True,
     },
@@ -115,7 +115,7 @@ SAMPLE_MOVIES = [
             "of Khansaar to stand beside his friend against warring clans."
         ),
         "release_date": "2023-12-22",
-        "poster_url": "/static/images/posters/salaar.svg",
+        "poster_url": "/static/images/posters/sal.jpeg",
         "ticket_price": 220,
         "is_active": True,
     },
@@ -131,7 +131,7 @@ SAMPLE_MOVIES = [
             "before destiny pits their loyalties against each other."
         ),
         "release_date": "2022-03-25",
-        "poster_url": "/static/images/posters/rrr.svg",
+        "poster_url": "/static/images/posters/r.jpeg",
         "ticket_price": 200,
         "is_active": True,
     },
@@ -147,7 +147,7 @@ SAMPLE_MOVIES = [
             "back to Mahishmati to reclaim the throne."
         ),
         "release_date": "2017-04-28",
-        "poster_url": "/static/images/posters/baahubali_2.svg",
+        "poster_url": "/static/images/posters/bahu.jpeg",
         "ticket_price": 200,
         "is_active": True,
     },
@@ -163,7 +163,7 @@ SAMPLE_MOVIES = [
             "who unlocks forgotten chapters of love and family."
         ),
         "release_date": "2023-12-07",
-        "poster_url": "/static/images/posters/hi_nanna.svg",
+        "poster_url": "/static/images/posters/hi.jpeg",
         "ticket_price": 180,
         "is_active": True,
     },
@@ -179,7 +179,7 @@ SAMPLE_MOVIES = [
             "embarking on a raw journey toward redemption."
         ),
         "release_date": "2017-08-25",
-        "poster_url": "/static/images/posters/arjun_reddy.svg",
+        "poster_url": "/static/images/posters/arjun.jpeg",
         "ticket_price": 180,
         "is_active": True,
     },
@@ -455,8 +455,24 @@ def seed_sample_data(db: DynamoDBService | None = None) -> dict[str, int]:
 
     existing_movies = {m["movie_id"]: m for m in db.list_movies(include_inactive=True)}
     existing_names = {m.get("movie_name", "").strip().lower() for m in existing_movies.values()}
+    legacy_svg_posters = {
+        "/static/images/posters/pushpa_2.svg",
+        "/static/images/posters/kalki_2898_ad.svg",
+        "/static/images/posters/devara.svg",
+        "/static/images/posters/game_changer.svg",
+        "/static/images/posters/hanu_man.svg",
+        "/static/images/posters/salaar.svg",
+        "/static/images/posters/rrr.svg",
+        "/static/images/posters/baahubali_2.svg",
+        "/static/images/posters/hi_nanna.svg",
+        "/static/images/posters/arjun_reddy.svg",
+    }
     for movie in SAMPLE_MOVIES:
-        if movie["movie_id"] not in existing_movies and movie["movie_name"].strip().lower() not in existing_names:
+        if movie["movie_id"] in existing_movies:
+            cur = existing_movies[movie["movie_id"]]
+            if cur.get("poster_url") in legacy_svg_posters and cur.get("poster_url") != movie["poster_url"]:
+                db.put_movie({**cur, "poster_url": movie["poster_url"]})
+        elif movie["movie_name"].strip().lower() not in existing_names:
             db.put_movie(movie)
 
     for theatre in SAMPLE_THEATRES:
